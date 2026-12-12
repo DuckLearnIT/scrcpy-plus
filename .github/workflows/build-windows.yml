@@ -17,7 +17,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y mingw-w64 nasm meson ninja-build pkg-config \
-            wget unzip xz-utils make cmake pkgconf
+            wget unzip xz-utils make cmake pkgconf libz-mingw-w64-dev
           command -v pkg-config
           sudo ln -sf "$(command -v pkg-config)" /usr/local/bin/x86_64-w64-mingw32-pkg-config
 
