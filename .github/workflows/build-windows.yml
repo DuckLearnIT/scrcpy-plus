@@ -38,7 +38,7 @@ jobs:
       - name: Add the official server (must match the client version)
         run: |
           VER=$(grep -m1 "version:" meson.build | sed "s/.*'\(.*\)'.*/\1/")
-          DIST=work/build-win64/dist
+          DIST=release/work/build-win64/dist
           wget -O "$DIST/scrcpy-server" \
             "https://github.com/Genymobile/scrcpy/releases/download/v$VER/scrcpy-server-v$VER"
           ls -la "$DIST"
@@ -46,4 +46,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: scrcpy-plus-win64
-          path: work/build-win64/dist
+          path: release/work/build-win64/dist
