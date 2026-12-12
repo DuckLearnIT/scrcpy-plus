@@ -19,8 +19,19 @@ jobs:
           sudo apt-get install -y mingw-w64 nasm meson ninja-build pkg-config \
             wget unzip xz-utils make cmake
 
+      - name: Use the posix thread model of mingw
+        run: |
+          sudo update-alternatives --set x86_64-w64-mingw32-gcc /usr/bin/x86_64-w64-mingw32-gcc-posix
+          sudo update-alternatives --set x86_64-w64-mingw32-g++ /usr/bin/x86_64-w64-mingw32-g++-posix
+
       - name: Build client (win64, cross-compiled)
         run: release/build_windows.sh 64
+
+      - name: Show FFmpeg config.log on failure
+        if: failure()
+        run: |
+          tail -80 app/deps/work/build/ffmpeg-*/win64-cross-shared/ffbuild/config.log || true
+          cat app/deps/work/install/win64-cross-shared/lib/pkgconfig/dav1d.pc || true
 
       - name: Add the official server (must match the client version)
         run: |
